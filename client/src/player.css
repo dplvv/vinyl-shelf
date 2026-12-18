@@ -1,0 +1,123 @@
+/* A record, its printed label and the tonearm, all drawn at the same scale. */
+.player {
+  position: absolute;
+  width: 485px;
+  height: 410px;
+  right: 2%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-10deg);
+  pointer-events: none;
+}
+
+.vinyl, .sleeve::before {
+  background:
+    repeating-radial-gradient(circle, transparent 0 2px, #ffffff15 2.5px 3px, #0003 3.5px 4px),
+    conic-gradient(from 6deg, #121211, #252523 8%, #10100f 21%, #252523 29%, #474743 34%,
+      #191918 39%, #0d0d0d 53%, #212120 60%, #131312 71%, #474743 82%, #191918 88%, #121211);
+  border-radius: 50%;
+}
+
+.vinyl {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 410px;
+  display: grid;
+  place-items: center;
+  border: 5px solid #141412;
+  outline: 1px solid #54524a;
+  box-shadow: -8px 10px 0 #57220938, -6px 6px 18px #3d190c4a;
+}
+
+.vinyl::before {
+  content: '';
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  border: 2px solid #111;
+  box-shadow: 0 1px #fff3, inset 0 0 0 31px #ffffff04, inset 0 0 0 33px #111, inset 0 0 0 34px #fff2;
+}
+
+.label {
+  width: 34%;
+  aspect-ratio: 1;
+  background: linear-gradient(155deg, #ffe997, #ffd259);
+  border-radius: 50%;
+  box-shadow: 0 0 0 12px #141413, 0 0 0 13px #7775, 0 0 0 19px #171716;
+  position: relative;
+  display: grid;
+  place-items: center;
+  font: bold 12px/1 monospace;
+  transform: rotate(27deg);
+}
+
+.label::before, .arm::before {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(125deg, #252521 0%, #fff 40%, #afafa8 50%, #fafaf4 68%, #5b5b54 90%);
+  box-shadow: 1px 3px 4px #0007;
+}
+
+.label::before { width: 10%; height: 10%; }
+.label strong { position: absolute; top: 21%; letter-spacing: .12em; }
+.label span { position: absolute; bottom: 20%; font-size: 15px; }
+.label b { position: absolute; right: 15%; border: 1px solid; padding: 3px 5px; border-radius: 50%; }
+
+.arm {
+  position: absolute;
+  top: 86px;
+  right: 40px;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: #171714;
+  border: 6px solid #383733;
+  box-shadow: 3px 6px 8px #0005, 0 0 0 2px #121210;
+  transform: rotate(32deg);
+}
+
+.arm::before { inset: 5px; border: 3px solid #222; }
+.arm div {
+  position: absolute;
+  top: -25px;
+  left: 21px;
+  width: 13px;
+  height: 210px;
+  background: linear-gradient(to right, #73716b, #faf9ed 30%, #c3beb2 65%, #565753);
+  box-shadow: 4px 7px 6px #0006;
+}
+
+.arm div::before, .arm div::after {
+  content: '';
+  position: absolute;
+  left: -9px;
+  width: 31px;
+  height: 41px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #141513, #464644, #252422 70%);
+  box-shadow: 2px 3px 4px #0006;
+}
+
+.arm div::after {
+  bottom: -34px;
+  border-bottom: 8px solid #fa5a2c;
+  transform: rotate(19deg) translateX(-6px);
+  background: radial-gradient(circle at 50% 25%, #aaa 0 2px, transparent 3px), #161615;
+  outline: 1px solid #56554f;
+}
+
+@media (max-width: 930px) {
+  .player { right: -55px; transform: translateY(-50%) scale(.8) rotate(-10deg); }
+}
+
+@media (max-width: 740px) {
+  .player { right: -160px; transform: translateY(-50%) scale(.65) rotate(-10deg); }
+}
+
+@media (max-width: 560px) {
+  .player { right: -216px; transform: translateY(-50%) scale(.53) rotate(-10deg); }
+}
+
+@media (max-width: 400px) {
+  .player { right: clamp(-265px, calc(50vw - 425px), -225px); }
+}
