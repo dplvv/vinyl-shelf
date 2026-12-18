@@ -13,6 +13,7 @@ export function App() {
 
   async function handleAdd(draft: AlbumDraft) {
     await addAlbum(draft);
+    setQuery('');
   }
 
   return (
