@@ -16,12 +16,7 @@ export class AlbumsService {
   }
 
   create(body: unknown): Album {
-    if (
-      !body ||
-      typeof body !== 'object' ||
-      !('title' in body) ||
-      !('artist' in body)
-    ) {
+    if (!body || typeof body !== 'object' || !('title' in body) || !('artist' in body)) {
       throw new BadRequestException('Укажите название и исполнителя');
     }
 
@@ -37,9 +32,7 @@ export class AlbumsService {
     const text = typeof value === 'string' ? value.trim() : '';
 
     if (!text || text.length > 100) {
-      throw new BadRequestException(
-        `Поле «${label}» должно содержать от 1 до 100 символов`,
-      );
+      throw new BadRequestException(`Поле «${label}» должно содержать от 1 до 100 символов`);
     }
 
     return text;

@@ -6,7 +6,6 @@ export function filterAlbums(albums: Album[], query: string): Album[] {
 
   return albums.filter(
     ({ title, artist }) =>
-      title.toLowerCase().includes(term) ||
-      artist.toLowerCase().includes(term),
+      title.toLowerCase().includes(term) || artist.toLowerCase().includes(term),
   );
 }

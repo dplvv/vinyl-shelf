@@ -11,11 +11,17 @@ async function submit(page: Page, title: string, artist: string) {
 test('GET, добавление с активным поиском и повторный GET', async ({ page }) => {
   // Приостанавливаем только первый GET, чтобы надёжно увидеть загрузку.
   let resume!: () => void;
-  const gate = new Promise<void>(resolve => { resume = resolve; });
-  await page.route(api, async route => {
-    await gate;
-    await route.continue();
-  }, { times: 1 });
+  const gate = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route(
+    api,
+    async (route) => {
+      await gate;
+      await route.continue();
+    },
+    { times: 1 },
+  );
 
   await page.goto('/');
   await expect(page.getByText('Загружаем коллекцию…')).toBeVisible();
@@ -32,7 +38,9 @@ test('GET, добавление с активным поиском и повто
   await search.fill('  miLES ');
   await expect(titles).toHaveText(['Kind of Blue']);
 
-  const post = page.waitForResponse(r => r.url().endsWith(api) && r.request().method() === 'POST');
+  const post = page.waitForResponse(
+    (r) => r.url().endsWith(api) && r.request().method() === 'POST',
+  );
   await submit(page, 'Группа крови', 'Кино');
   const response = await post;
   expect(response.status()).toBe(201);
@@ -43,7 +51,7 @@ test('GET, добавление с активным поиском и повто
   await search.fill('bLuE');
   await expect(titles).toHaveText(['Kind of Blue']);
 
-  const get = page.waitForResponse(r => r.url().endsWith(api) && r.request().method() === 'GET');
+  const get = page.waitForResponse((r) => r.url().endsWith(api) && r.request().method() === 'GET');
   await page.reload();
   expect((await (await get).json())[0]).toEqual(album);
   await expect(titles).toHaveText(['Группа крови', 'Kind of Blue']);
@@ -53,12 +61,15 @@ test('форма не отправляет пустые поля, API их то�
   await page.goto('/');
   const before = await (await request.get(api)).json();
   const posts: string[] = [];
-  page.on('request', req => {
+  page.on('request', (req) => {
     if (req.method() === 'POST') posts.push(req.url());
   });
 
   for (const value of ['', ' ', '   ']) {
-    for (const body of [{ title: value, artist: 'Кино' }, { title: 'Кино', artist: value }]) {
+    for (const body of [
+      { title: value, artist: 'Кино' },
+      { title: 'Кино', artist: value },
+    ]) {
       await submit(page, body.title, body.artist);
       await expect(page.getByRole('alert')).toBeVisible();
       const response = await request.post(api, { data: body });
@@ -71,14 +82,14 @@ test('форма не отправляет пустые поля, API их то�
 });
 
 test('повтор после обрыва GET и сохранение формы при HTTP 500', async ({ page }) => {
-  await page.route(api, route => route.abort(), { times: 1 });
+  await page.route(api, (route) => route.abort(), { times: 1 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Повторить загрузку' }).click();
   await expect(page.getByRole('button', { name: 'Добавить на полку' })).toBeEnabled();
 
   const rows = page.getByRole('listitem');
   const before = await rows.count();
-  await page.route(api, route => route.fulfill({ status: 500 }), { times: 1 });
+  await page.route(api, (route) => route.fulfill({ status: 500 }), { times: 1 });
   await submit(page, 'Blue Train', 'John Coltrane');
   await expect(page.getByRole('alert')).toContainText('Не удалось добавить');
   await expect(page.getByLabel('Название альбома')).toHaveValue('Blue Train');

@@ -19,7 +19,10 @@ export function App() {
   return (
     <main>
       <header className="hero">
-        <div className="brand"><AudioLines size={26} strokeWidth={2.6} aria-hidden="true" />Vinyl Shelf</div>
+        <div className="brand">
+          <AudioLines size={26} strokeWidth={2.6} aria-hidden="true" />
+          Vinyl Shelf
+        </div>
         <h1>Фонотека</h1>
         <p>Личная коллекция винила</p>
         <div className="player" aria-hidden="true">
@@ -30,7 +33,9 @@ export function App() {
               <b>A</b>
             </div>
           </div>
-          <div className="arm"><div /></div>
+          <div className="arm">
+            <div />
+          </div>
         </div>
       </header>
 
@@ -38,12 +43,19 @@ export function App() {
         <AlbumForm disabled={status !== 'success'} onAdd={handleAdd} />
         <section aria-labelledby="shelf">
           <div className="toolbar">
-            <h2 id="shelf">На полке {status === 'success' && <span className="count">{albums.length}</span>}</h2>
+            <h2 id="shelf">
+              На полке {status === 'success' && <span className="count">{albums.length}</span>}
+            </h2>
             {albums.length > 0 && (
               <div className="search">
                 <Search size={18} aria-hidden="true" />
-                <input type="search" aria-label="Поиск по альбому или исполнителю"
-                  placeholder="Альбом или исполнитель" value={query} onChange={e => setQuery(e.target.value)} />
+                <input
+                  type="search"
+                  aria-label="Поиск по альбому или исполнителю"
+                  placeholder="Альбом или исполнитель"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
               </div>
             )}
           </div>
@@ -59,19 +71,23 @@ export function App() {
                 <Unplug size={34} aria-hidden="true" />
                 <h3>Не удалось загрузить коллекцию</h3>
                 <p>Проверьте, запущен ли сервер.</p>
-                <button onClick={reload}><RefreshCw size={17} aria-hidden="true" />Повторить загрузку</button>
+                <button onClick={reload}>
+                  <RefreshCw size={17} aria-hidden="true" />
+                  Повторить загрузку
+                </button>
               </div>
             )}
-            {status === 'success' && (
-              albums.length && !visible.length ? (
+            {status === 'success' &&
+              (albums.length > 0 && visible.length === 0 ? (
                 <div className="empty">
                   <SearchX size={32} aria-hidden="true" />
                   <h3>Ничего не найдено</h3>
                   <p>Попробуйте другое название или имя исполнителя.</p>
                   <button onClick={() => setQuery('')}>Сбросить поиск</button>
                 </div>
-              ) : <AlbumList albums={visible} />
-            )}
+              ) : (
+                <AlbumList albums={visible} />
+              ))}
           </div>
         </section>
       </div>

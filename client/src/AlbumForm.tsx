@@ -42,24 +42,54 @@ export function AlbumForm({ disabled, onAdd }: AlbumFormProps) {
       setArtist('');
       titleRef.current?.focus();
     } catch {
-      setError('Не удалось добавить пластинку. Проверьте подключение к серверу и повторите попытку.');
+      setError(
+        'Не удалось добавить пластинку. Проверьте подключение к серверу и повторите попытку.',
+      );
     } finally {
       setPending(false);
     }
   }
 
   return (
-    <form className="panel" onSubmit={submit} onChange={clearError} noValidate aria-labelledby="form-title">
+    <form
+      className="panel"
+      onSubmit={submit}
+      onChange={clearError}
+      noValidate
+      aria-labelledby="form-title"
+    >
       <h2 id="form-title">Новая пластинка</h2>
       <label htmlFor="title">Название альбома</label>
-      <input id="title" ref={titleRef} value={title} onChange={e => setTitle(e.target.value)}
-        placeholder="Например, Abbey Road" required maxLength={100} readOnly={pending}
-        aria-invalid={invalid === 'title'} aria-describedby={invalid === 'title' ? 'error' : undefined} />
+      <input
+        id="title"
+        ref={titleRef}
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        placeholder="Например, Abbey Road"
+        required
+        maxLength={100}
+        readOnly={pending}
+        aria-invalid={invalid === 'title'}
+        aria-describedby={invalid === 'title' ? 'error' : undefined}
+      />
       <label htmlFor="artist">Исполнитель</label>
-      <input id="artist" ref={artistRef} value={artist} onChange={e => setArtist(e.target.value)}
-        placeholder="Например, The Beatles" required maxLength={100} readOnly={pending}
-        aria-invalid={invalid === 'artist'} aria-describedby={invalid === 'artist' ? 'error' : undefined} />
-      {error && <p id="error" role="alert">{error}</p>}
+      <input
+        id="artist"
+        ref={artistRef}
+        value={artist}
+        onChange={(e) => setArtist(e.target.value)}
+        placeholder="Например, The Beatles"
+        required
+        maxLength={100}
+        readOnly={pending}
+        aria-invalid={invalid === 'artist'}
+        aria-describedby={invalid === 'artist' ? 'error' : undefined}
+      />
+      {error && (
+        <p id="error" role="alert">
+          {error}
+        </p>
+      )}
       <button className="add" disabled={disabled || pending}>
         <Plus size={20} aria-hidden="true" />
         {pending ? 'Добавляем…' : 'Добавить на полку'}
