@@ -166,3 +166,11 @@ h3 { font-size: 19px; letter-spacing: -.03em; line-height: 1.35; font-weight: 80
   h3 { font-size: 17px; }
   .details p { font-size: 14px; }
 }
+
+.toolbar { flex-wrap: wrap; }
+.search { position: relative; width: min(292px, 55%); }
+.search svg { position: absolute; top: 50%; left: 13px; transform: translateY(-50%); color: var(--muted); }
+.search input { padding-left: 39px; height: 44px; }
+@media (max-width: 930px) {
+  .search { width: 100%; }
+}

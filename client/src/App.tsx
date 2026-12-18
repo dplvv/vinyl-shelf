@@ -1,10 +1,19 @@
-import { AudioLines, LoaderCircle, RefreshCw, Unplug } from 'lucide-react';
+import { useState } from 'react';
+import { filterAlbums } from './filterAlbums';
+import type { AlbumDraft } from './api';
+import { AudioLines, LoaderCircle, RefreshCw, Search, SearchX, Unplug } from 'lucide-react';
 import { AlbumForm } from './AlbumForm';
 import { AlbumList } from './AlbumList';
 import { useAlbums } from './useAlbums';
 
 export function App() {
   const { albums, status, reload, addAlbum } = useAlbums();
+  const [query, setQuery] = useState('');
+  const visible = filterAlbums(albums, query);
+
+  async function handleAdd(draft: AlbumDraft) {
+    await addAlbum(draft);
+  }
 
   return (
     <main>
@@ -25,10 +34,17 @@ export function App() {
       </header>
 
       <div className="layout">
-        <AlbumForm disabled={status !== 'success'} onAdd={async draft => { await addAlbum(draft); }} />
+        <AlbumForm disabled={status !== 'success'} onAdd={handleAdd} />
         <section aria-labelledby="shelf">
           <div className="toolbar">
             <h2 id="shelf">На полке {status === 'success' && <span className="count">{albums.length}</span>}</h2>
+            {albums.length > 0 && (
+              <div className="search">
+                <Search size={18} aria-hidden="true" />
+                <input type="search" aria-label="Поиск по альбому или исполнителю"
+                  placeholder="Альбом или исполнитель" value={query} onChange={e => setQuery(e.target.value)} />
+              </div>
+            )}
           </div>
           <div aria-live="polite">
             {status === 'loading' && (
@@ -45,7 +61,16 @@ export function App() {
                 <button onClick={reload}><RefreshCw size={17} aria-hidden="true" />Повторить загрузку</button>
               </div>
             )}
-            {status === 'success' && <AlbumList albums={albums} />}
+            {status === 'success' && (
+              albums.length && !visible.length ? (
+                <div className="empty">
+                  <SearchX size={32} aria-hidden="true" />
+                  <h3>Ничего не найдено</h3>
+                  <p>Попробуйте другое название или имя исполнителя.</p>
+                  <button onClick={() => setQuery('')}>Сбросить поиск</button>
+                </div>
+              ) : <AlbumList albums={visible} />
+            )}
           </div>
         </section>
       </div>
